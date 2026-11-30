@@ -1,0 +1,37 @@
+name: Bootstrap
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build twice from a source archive and check failure handling
+        run: |
+          set -eu
+          audit="$(mktemp -d)"
+          trap 'rm -rf "$audit"' EXIT
+          mkdir "$audit/source"
+          git archive HEAD | tar -x -C "$audit/source"
+          cd "$audit/source"
+          python3 -c 'from pathlib import Path; Path("g0").write_bytes(bytes.fromhex(Path("vendor/genesis/genesis/seed/x86_64-linux.hex").read_text()))'
+          chmod +x g0
+          scripts/bootstrap.sh ./g0 "$audit/one"
+          scripts/bootstrap.sh ./g0 "$audit/two"
+          diff -r "$audit/one" "$audit/two"
+          (cd "$audit/one" && sha256sum -c SHA256SUMS)
+          if scripts/bootstrap.sh ./g0 "$audit/one"; then
+            exit 1
+          fi
+          diff -r "$audit/one" "$audit/two"
+
+          # Make the cross-module displacement exceed the REL8 range.
+          sed -i '$s/^01/02/' fixtures/bundle.nas0
+          if scripts/bootstrap.sh ./g0 "$audit/broken"; then
+            exit 1
+          fi
+          test ! -e "$audit/broken"
+          test -z "$(find "$audit" -maxdepth 1 -name '.niron-bootstrap.*' -print)"
+          diff -r "$audit/one" "$audit/two"
