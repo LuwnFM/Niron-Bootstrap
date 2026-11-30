@@ -1,0 +1,67 @@
+{
+  "repository": "luwn-dev/Niron-Bootstrap",
+  "seed": "vendor/genesis/genesis/seed/x86_64-linux.hex",
+  "licenses": [
+    "LICENSE",
+    "vendor/genesis/LICENSE"
+  ],
+  "components": [
+    [
+      "linux-x86_64",
+      "g0",
+      "vendor/genesis/genesis/seed/x86_64-linux.hex"
+    ],
+    [
+      "linux-x86_64",
+      "nas",
+      "vendor/genesis/unified/x86_64-linux.hex"
+    ],
+    [
+      "linux-x86_64",
+      "nice-producer",
+      "vendor/genesis/fusion/producer/x86_64-linux.hex"
+    ],
+    [
+      "linux-x86_64",
+      "nice-indexed",
+      "vendor/genesis/fusion/producer/indexed/x86_64-linux.hex"
+    ],
+    [
+      "linux-x86_64",
+      "nice-sort",
+      "vendor/genesis/fusion/producer/sort/x86_64-linux.hex"
+    ],
+    [
+      "linux-x86_64",
+      "nice-layout",
+      "vendor/genesis/fusion/modules/x86_64-linux.hex"
+    ],
+    [
+      "linux-x86_64",
+      "nice-link",
+      "vendor/genesis/fusion/link/x86_64-linux.hex"
+    ]
+  ],
+  "extras": [
+    "scripts/bootstrap.sh",
+    "vendor/GENESIS_REVISION",
+    "fixtures/bundle.nas0",
+    "fixtures/named-bundle.nas0",
+    "fixtures/elf-header.nas0",
+    "fixtures/entry.nas0",
+    "fixtures/callee.nas0",
+    "vendor/genesis/genesis/seed/x86_64-linux.hex",
+    "vendor/genesis/unified/x86_64-linux.hex",
+    "vendor/genesis/unified/x86_64-linux.nas0",
+    "vendor/genesis/fusion/producer/x86_64-linux.hex",
+    "vendor/genesis/fusion/producer/x86_64-linux.nas0",
+    "vendor/genesis/fusion/producer/indexed/x86_64-linux.hex",
+    "vendor/genesis/fusion/producer/indexed/x86_64-linux.nas0",
+    "vendor/genesis/fusion/producer/sort/x86_64-linux.hex",
+    "vendor/genesis/fusion/producer/sort/x86_64-linux.nas0",
+    "vendor/genesis/fusion/modules/x86_64-linux.hex",
+    "vendor/genesis/fusion/modules/x86_64-linux.nas0",
+    "vendor/genesis/fusion/link/x86_64-linux.hex",
+    "vendor/genesis/fusion/link/x86_64-linux.nas0"
+  ]
+}
