@@ -27,6 +27,16 @@ jobs:
           fi
           diff -r "$audit/one" "$audit/two"
 
+          # Reject an unsupported named relocation and retain prior outputs.
+          cp fixtures/named-bundle.nas0 "$audit/named-bundle.nas0"
+          sed -i '$s/^01/13/' fixtures/named-bundle.nas0
+          if scripts/bootstrap.sh ./g0 "$audit/bad-named"; then
+            exit 1
+          fi
+          test ! -e "$audit/bad-named"
+          cp "$audit/named-bundle.nas0" fixtures/named-bundle.nas0
+          diff -r "$audit/one" "$audit/two"
+
           # Make the cross-module displacement exceed the REL8 range.
           sed -i '$s/^01/02/' fixtures/bundle.nas0
           if scripts/bootstrap.sh ./g0 "$audit/broken"; then
