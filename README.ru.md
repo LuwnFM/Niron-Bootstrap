@@ -30,3 +30,7 @@ Python — только один способ первоначальной за�
 - SHA-256 и повторяемая сборка из обычного архива исходников.
 
 Полный снимок [Genesis](https://github.com/luwn-dev/Niron-Genesis) закреплён в [GENESIS_REVISION](vendor/GENESIS_REVISION) и не загружается во время сборки. CI выполняет две сборки и проверяет ошибки. Далее — интеграция [Crystal B0/E0](https://github.com/luwn-dev/Niron-SDO) и минимальный самохостящийся компилятор. [Дорожная карта](https://github.com/luwn-dev/.github/blob/main/ROADMAP.md).
+
+## Лицензия
+
+[Apache License 2.0](LICENSE). Закреплённый Genesis распространяется под той же лицензией ([копия](vendor/genesis/LICENSE)). Исходный снимок не изменён, кроме добавления лицензии; первоначальная ревизия сохранена в GENESIS_REVISION.

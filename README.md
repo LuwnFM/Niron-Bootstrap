@@ -30,3 +30,7 @@ The Python command is only one possible initial byte writer. After G0, the scrip
 - SHA-256 manifest and repeatable builds from a plain source archive.
 
 The complete [Genesis](https://github.com/luwn-dev/Niron-Genesis) source snapshot is pinned by [GENESIS_REVISION](vendor/GENESIS_REVISION), not dynamically fetched at build time. CI rebuilds twice and tests failures. Next: incorporate the restricted [Crystal B0/E0](https://github.com/luwn-dev/Niron-SDO) chain and a minimal self-hosting compiler. [Roadmap](https://github.com/luwn-dev/.github/blob/main/ROADMAP.md).
+
+## License
+
+[Apache License 2.0](LICENSE). The pinned Genesis code is distributed under the same license ([copy](vendor/genesis/LICENSE)). The pinned snapshot is unchanged except for this license overlay; its original revision remains in GENESIS_REVISION.
