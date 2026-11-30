@@ -32,7 +32,7 @@ CI builds twice from a plain source archive and compares all outputs.
 
 ## Upstream and next milestone
 
-[Genesis](https://github.com/LuwnFM/Niron-Genesis) is included under
+[Genesis](https://github.com/luwn-dev/Niron-Genesis) is included under
 `vendor/genesis/` as a squashed Git subtree. The commit is recorded
 in [vendor/GENESIS_REVISION](vendor/GENESIS_REVISION). Update the subtree
 to a reviewed full commit ID and run the offline checks again.
