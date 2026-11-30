@@ -31,7 +31,7 @@ POSIX shell, GNU `cat`, `chmod`, `cmp` (Diffutils), `dirname`,
 
 ## Genesis и следующая ступень
 
-[Genesis](https://github.com/LuwnFM/Niron-Genesis) подключён как Git
+[Genesis](https://github.com/luwn-dev/Niron-Genesis) подключён как Git
 subtree в `vendor/genesis/`. Точный коммит записан в
 [vendor/GENESIS_REVISION](vendor/GENESIS_REVISION). Подтягиваем
 проверенный коммит и повторяем офлайн-проверки при каждом обновлении.
